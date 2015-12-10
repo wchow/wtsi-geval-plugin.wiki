@@ -1,12 +1,154 @@
 Welcome to the wtsi-geval-plugin wiki!
 
 ## Background
-The current notes relates to the use of gEVAL e73 (Feb2014) and Ensembl code release/73.
+The current notes relates to the use of _gEVAL e73_ and _Ensembl code release/73_.
 
-Important Note: Databases used are not backward compatible. Ensembl database release/66 will not work with 73.
+**Important Note:** Databases used are not backward compatible. Ensembl database release/66 will not work with 73.
+
+This page houses the web plugin used for the gEVAL Browser.  The code requires ensembl webcode e73 and the associated web software requirements installed.  It also includes the ensembl e73 core and compara code set.  The browser interacts with a mysql database for content and control.  The resulting browser will mirror to the public [gEVAL website](http://geval.sanger.ac.uk). 
 
 ## Contents
-## Installation and Requirements
+## Getting Started
+
+### Hardware Requirements
+
+gEVAL uses the Ensembl infrastructure and like Ensembl is written in Perl.  
+
+>Please use the suggested hardware requirements as per the [Ensembl page](http://www.ensembl.org/info/docs/webcode/mirror/requirements.html).
+
+### Software Installation
+
+#### A. Non-Ensembl Software
+
+* [Git](http://www.ensembl.org/info/docs/webcode/mirror/install/non-ensembl-code.html#git) - versioning system for downloading Ensembl code (recommended)
+* [Perl](http://www.ensembl.org/info/docs/webcode/mirror/install/non-ensembl-code.html#perl) - Open source scripting language
+* [Apache and mod_perl](http://www.ensembl.org/info/docs/webcode/mirror/install/non-ensembl-code.html#apache) - Open source web server
+* [MySQL](http://www.ensembl.org/info/docs/webcode/mirror/install/non-ensembl-code.html#mysql) - Open source database server
+
+*A list of Perl modules which can be downloaded via CPAN*
+
+Please see this [page](http://www.ensembl.org/info/docs/webcode/mirror/install/non-ensembl-code.html#Perlmodules) for more information with the above software set and modules.
+
+Another good resource for set up of the above [LAMP stack](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu) (substitute P with Perl instead of PHP ;-) )
+
+#### B. Ensembl Core, Compara & Web
+
+> Since e75 the Ensembl team(s) have collated all their code into one central git repository https://github.com/Ensembl
+
+Choose a location which will be there server root directory ie /gevalbrowser
+
+**(1)** First git clone the appropriate **e73** ensembl webcode set.  This will create the ensembl-webcode directory.
+```
+  cd /gevalbrowser
+  git clone -b release/73 https://github.com/Ensembl/ensembl-webcode.git
+  cd ensembl-webcode
+```
+
+**(2)** next go into the ensembl-webcode directory as above and clone the rest of the code.
+
+```
+  git clone -b release/73 https://github.com/Ensembl/ensembl.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-compara.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-tools.git
+  git clone -b release/73 https://github.com/Ensembl/public-plugins.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-draw.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-external.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-funcgen.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-orm.git
+  git clone -b release/73 https://github.com/Ensembl/ensembl-variation.git
+```
+
+#### C. gEVAL plugin
+
+Clone the gEVAL plugin under this github page
+```
+git clone https://github.com/wchow/wtsi-geval-plugin.git
+```
+
 ## Setup
+
+** Important Note: The webcode setup is interrupted by the database setup, not necessary, but it would be nice to let the website know where the data is coming from.**
+
+### A. mySQL Database setup.
+
+> This assumes you have mySQL running, with the necessary access. Refer back to Non-Ensembl software section.
+
+The webcode requires two databases for session control and ensembl specific information, with the former being the most important, and the latter just being there for consistency.
+
+Download the following sql files, gunzip and load.
+
+* [ensembl_accounts](ftp://ftp.ensembl.org/pub/release-73/mysql/ensembl_accounts/ensembl_accounts.sql.gz)
+* [ensembl_website](ftp://ftp.ensembl.org/pub/release-73/mysql/ensembl_website_73/ensembl_website_73.sql.gz)
+
+```
+  mysql -e "CREATE DATABASE geval_accounts"
+  mysql -e "CREATE DATABASE geval_website"
+  mysql geval_accounts < ensembl_accounts.sql
+  mysql geval_website < ensembl_website_73.sql
+```
+The above assumes, you have mysql root access, otherwise substitute with -h,-u,-p,-P requirements.
+
+#### Loading in gEVAL database
+
+You can download copies of the gEVAL databases from XXXXXX. These can then be loaded into your mySQL instance.
+
+### B. Webcode Setup
+
+**(1)** Initial Directory configuration
+```
+  mkdir logs
+  mkdir conf/packed
+  mkdir htdocs/minified  
+  chmod 777 logs
+  chmod 777 conf
+  chmod 777 htdocs/minified (if exist)
+```
+
+> You should now have this directory structure
+```
+  cbuild
+  conf
+  ctrl_scripts
+  ensembl
+  ensembl-compara
+  ensembl-draw
+  ensembl-external
+  ensembl-funcgen
+  ensembl-orm
+  ensembl-tools
+  ensembl-variation
+  gEVAL_plugin
+  htdocs
+  logs
+  modules
+  perl
+  public-plugins
+  tmp
+  utils
+  -19 items.
+```
+
+**(2)** Copy the plugins.pm file to point the code to the geval plugin. 
+
+```
+  cp gEVAL_plugin/gEVAL_webcode/conf_generic/Plugins.pm conf
+```
+
+**(3)** Edit the configuration files
+
+** IMPORTANT NOTE: this is with the assumption that you have your mysql instance set up and have loaded in a gEVAL database as per mySQL database setup**
+
+> conf_generic/ contains sample files for you to edit
+> Read the documentation for more specific details for editing these files (SiteDefs.pm, *ini)
+
+##### SiteDefs.pm
+
+
+##### Species.ini
+
+**(4)** Load in extra environment configurations
+
+
+
 ## FAQ
 
