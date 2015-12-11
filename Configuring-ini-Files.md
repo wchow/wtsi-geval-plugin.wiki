@@ -1,8 +1,9 @@
 # Summary
 
 This page is a guide on configuring the necessary ini files in gEVAL.
+Sample files are located in:
 
-Sample files are located in conf_generic/ directory.
+> conf_generic/ directory.
 
 ## DEFAULTS.ini
 
@@ -75,7 +76,17 @@ PORT= ; like above
 Add the database parameters here, HOST, PORT.  USER/PASS if necessary as well.
 
 
-## <species.ini>
+## SPECIES.ini where species is your species alias.
+
+For every new species/assembly added into SiteDefs.ini, a new SPECIES.ini file needs to be created, where SPECIES is the alias, or found in the database meta table under species.url.
+
+example:
+```
+  $SiteDefs::__species_aliases{ 'Human_GRCh38' }   = [qw( Human human homo_sapien Human_GRCh38 )];
+```
+The ini file that would be needed is _Human_GRCh38.ini_.
+
+Using the sample species.ini sample file as a guide, configure the bits below:
 
 ```
 # Assembly info
