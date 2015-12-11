@@ -1,10 +1,10 @@
-## Summary
+# Summary
 
 This page is a guide on configuring the necessary ini files in gEVAL.
 
 Sample files are located in conf_generic/ directory.
 
-### DEFAULTS.ini
+## DEFAULTS.ini
 
 ```
 [general]
@@ -55,7 +55,7 @@ This should point to the location where the MS truetype fonts are located (ie Ti
 
 The rest of the configuration is specifically for the look/colours of the site, and no need to be changed.
 
-### MULTI.ini
+## MULTI.ini
 
 ```
 [databases]
@@ -75,7 +75,7 @@ PORT= ; like above
 Add the database parameters here, HOST, PORT.  USER/PASS if necessary as well.
 
 
-### <species.ini>
+## <species.ini>
 
 ```
 # Assembly info
