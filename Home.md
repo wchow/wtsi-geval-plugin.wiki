@@ -143,12 +143,27 @@ You can download copies of the gEVAL databases from XXXXXX. These can then be lo
 
 ##### SiteDefs.pm
 
+The SiteDefs.pm configures the site wide environment variables needed for the gEVAL web instance.  This also includes the list of the chosen species/assembly that will be hosted by the site.
 
-##### Species.ini
+To configure SiteDefs.pm add the appropriate information to SiteDefs.pm as per this [page](https://github.com/wchow/wtsi-geval-plugin/wiki/Configuring-SiteDefs.pm).
+
+##### ini Files
+
+There are 2 static ini files that need to be edited and any new gEVAL assembly will also need a new ini file.  The two static ini files are:
+
+* DEFAULTS.ini - Configures the site specific connections and look.
+* MULTI.ini - Used to configure primarily compara (if used).
+
+<species>.ini is needed wherever a species/assembly is added in SiteDefs.pm.  <species> is the name of the species_alias added in SiteDefs.pm which should correspond to the species.url in the meta table of the respective database.  For example:
+
+```
+  $SiteDefs::__species_aliases{ 'Human_GRCh38' }   = [qw( Human human homo_sapien Human_GRCh38 )];
+```
+The ini file that would be needed is _Human_GRCh38.ini_.
+
+Please see this [page](https://github.com/wchow/wtsi-geval-plugin/wiki/Configuring-ini-Files) for configuring DEFAULTS.ini, MULTI.ini and <species>.ini file.
 
 **(4)** Load in extra environment configurations
 
 
-
-## FAQ
 
