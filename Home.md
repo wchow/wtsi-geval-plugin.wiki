@@ -10,6 +10,8 @@ This page houses the web plugin used for the gEVAL Browser.  The code requires e
 ## Contents
 ## Getting Started
 
+A lot of the setup/installation follows that of the [ensembl-webcode installation](http://www.ensembl.org/info/docs/webcode/mirror/configure.html) so this is definitely a good resource if things don't work out.
+
 ### Hardware Requirements
 
 gEVAL uses the Ensembl infrastructure and like Ensembl is written in Perl.  
