@@ -1,0 +1,19 @@
+![gEVAL Front Page](http://geval.sanger.ac.uk/info/website/help/i/front_page_wt.png)
+
+# What is gEVAL and the gEVAL Plugin?
+
+The gEVAL Browser allows the evaluation of genome assemblies through its tools and pre-computed analyses.
+The strength of this browser is the ability to navigate an up to date assembly and identify problematic regions and assist in strategizing potential solutions for these issues.
+
+This facilitates the improvement of overall assemblies to a “gold” standard for release as reference genomes.
+
+The gEVAL Browser Plugin is the visual representation or the front end of a group of databases used to assist in sequencing and finishing genome projects of various vertebrate and non-vertebrate organisms.
+
+The gEVAL browser layout is based on the Ensembl Project. Navigation and access of data thus follows a similar setup.  The plugin code also takes the Ensembl project as the underlying base.
+
+## Documentation Contents
+
+* [Plugin installation and setup](/wchow/wtsi-geval-plugin/wiki/Plugin-Installation-&-Setup)
+  * [Configuring ini files](/wchow/wtsi-geval-plugin/wiki/Configuring-ini-Files)
+  * [Configuring SiteDefs.pm](/wchow/wtsi-geval-plugin/wiki/Configuring-SiteDefs.pm)
+* [gEVAL Data and Analysis](/wchow/wtsi-geval-plugin/wiki/gEVAL-Data)
