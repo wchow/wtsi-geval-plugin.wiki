@@ -167,5 +167,14 @@ Please see this [page](https://github.com/wchow/wtsi-geval-plugin/wiki/Configuri
 
 **(4)** Load in extra environment configurations
 
+The webcode also needs to know where the underlying perl/site_perl code is. It is best to either add this to your perl environment variables or to create a file to source from:
+
+for example (in bash):
+```
+export PERL5LIB=/localsw/lib/perl5/site_perl/5.14.2/x86_64-linux-thread-multi:/localsw/lib/perl5/site_perl/5.14.2:/localsw/lib/perl5/5.14.2/x86_64-linux-thread-multi:/localsw/lib/perl5/5.14.2
+```
+Change to where your code is.
+
+Then each time you want to start/restart the server you can just type "source <FILE>".
 
 
