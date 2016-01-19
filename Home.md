@@ -1,4 +1,4 @@
-![gEVAL Front Page](http://geval.sanger.ac.uk/info/website/help/i/front_page_wt.png)
+![gEVAL Front Page](http://www.sanger.ac.uk/sites/default/files/screen_shot_2015-10-07_at_15.21.53.png)
 
 # What is gEVAL and the gEVAL Plugin?
 
