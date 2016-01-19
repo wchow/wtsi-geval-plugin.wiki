@@ -92,7 +92,7 @@ The above assumes, you have mysql root access, otherwise substitute with -h,-u,-
 
 #### Loading in gEVAL database
 
-You can download copies of the gEVAL databases from XXXXXX. These can then be loaded into your mySQL instance.
+You can download copies of the gEVAL databases as per this [page](/wchow/wtsi-geval-plugin/wiki/gEVAL-Data). These can then be loaded into your mySQL instance.
 
 ### B. Webcode Setup
 
