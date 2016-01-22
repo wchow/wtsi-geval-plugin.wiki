@@ -177,4 +177,26 @@ Change to where your code is.
 
 Then each time you want to start/restart the server you can just type "source <FILE>".
 
+## Start/Stop/Restart Server
 
+Go back to main directory:
+
+```
+cd /ensemblweb/user/project/ensembl-website
+ctrl_script/start_server
+```
+
+Wait long time to build the initial packed files of the databases.
+
+Other useful controls
+
+```
+ctrl_script/stop_server
+ctrl-script/restart-server [-r]
+```
+
+[-r] option automatically removes the config.packed cache file in conf/
+
+Rule of Thumb: If you have database changes, remove the conf/packed/species.packed cache files, otherwise usually a ctrl_script/restart_server -r will do the job.
+
+The server information including the host/address is displayed with a start/restart of the instance.
