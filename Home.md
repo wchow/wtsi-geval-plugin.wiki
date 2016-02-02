@@ -11,6 +11,11 @@ The gEVAL Browser Plugin is the visual representation or the front end of a grou
 
 The gEVAL browser layout is based on the Ensembl Project. Navigation and access of data thus follows a similar setup.  The plugin code also takes the Ensembl project as the underlying base.
 
+### Blog and status updates of Sanger gEVAL web service
+
+You can find news, updates and potential service downtime announcements here: 
+>[http://gevalbrowser.blogspot.co.uk](http://gevalbrowser.blogspot.co.uk)
+
 ## Documentation Contents
 
 * [Plugin installation and setup](/wchow/wtsi-geval-plugin/wiki/Plugin-Installation-&-Setup)
