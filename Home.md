@@ -22,3 +22,12 @@ You can find news, updates and potential service downtime announcements here:
   * [Configuring ini files](/wchow/wtsi-geval-plugin/wiki/Configuring-ini-Files)
   * [Configuring SiteDefs.pm](/wchow/wtsi-geval-plugin/wiki/Configuring-SiteDefs.pm)
 * [gEVAL Data and Analysis](/wchow/wtsi-geval-plugin/wiki/gEVAL-Data)
+
+## How to Cite:
+
+**gEVAL - A web based browser for evaluating genome assemblies**
+
+_William Chow, Kim Brugger, Mario Caccamo, Ian Sealy, James Torrance, Kerstin Howe_
+
+bioRxiv doi: http://dx.doi.org/10.1101/038638
+
