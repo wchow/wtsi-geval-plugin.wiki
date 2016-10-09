@@ -29,5 +29,7 @@ You can find news, updates and potential service downtime announcements here:
 
 _William Chow, Kim Brugger, Mario Caccamo, Ian Sealy, James Torrance, Kerstin Howe_
 
-bioRxiv doi: http://dx.doi.org/10.1101/038638
+Bioinformatics. 2016 Aug 15;32(16):2508-10. doi: 10.1093/bioinformatics/btw159. Epub 2016 Apr 7.
+
+http://bioinformatics.oxfordjournals.org/content/32/16/2508
 
