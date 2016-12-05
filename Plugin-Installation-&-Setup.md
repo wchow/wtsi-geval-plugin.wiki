@@ -138,10 +138,19 @@ You can download copies of the gEVAL databases as per this [page](/wchow/wtsi-ge
 
 **(3)** Edit the configuration files
 
-** IMPORTANT NOTE: this is with the assumption that you have your mysql instance set up and have loaded in a gEVAL database as per mySQL database setup**
+**IMPORTANT NOTE:** this is with the assumption that you have your mysql instance set up and have loaded in a gEVAL database as per mySQL database setup**
 
 > conf_generic/ contains sample files for you to edit
 > Read the documentation for more specific details for editing these files (SiteDefs.pm, *ini)
+
+**IMPORTANT NOTE 2** When you are ready to edit new SiteDefs.pm and ini files. In the same directory as conf_generic create a conf directory and copy the files (README in conf_generic explains a bit more) ie:
+
+```
+cd gEVAL_plugin/gEVAL_webcode/
+mkdir conf
+cp -r conf_generic/* conf
+```
+Edit the file(s) below in the new conf directory.
 
 ##### SiteDefs.pm
 
